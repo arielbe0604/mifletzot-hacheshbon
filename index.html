@@ -296,11 +296,12 @@ function load(){return norm(PR.active?PR.list[PR.active]:FRESH())}
 function persist(){if(!PR.active)return;PR.list[PR.active]=S;
   if(CLD.on){if(!CLD.token)return;S._at=Date.now();try{localStorage.setItem('mm_cc_'+CLD.name.toLowerCase(),JSON.stringify(S))}catch(e){}CLD.dirty=true;schedulePush();return}
   try{localStorage.setItem(PKEY,JSON.stringify(PR))}catch(e){}}
+const FBCONF={apiKey:"AIzaSyA-jRxsx1BDq2U31nXUcEfWa_8uhN9MgW4",authDomain:"mifletzot-hacheshbon.firebaseapp.com",projectId:"mifletzot-hacheshbon",storageBucket:"mifletzot-hacheshbon.firebasestorage.app",messagingSenderId:"148645383356",appId:"1:148645383356:web:3b9e9407556835f74cd4b9"};
 const LOCALPR=JSON.parse(JSON.stringify(PR));
 const CLD={on:false,wait:!!FBCONF&&/^https?:$/.test(location.protocol),name:null,token:null,dirty:false,timer:0,busy:false};
 try{const ss=JSON.parse(localStorage.getItem('mm_session')||'null');if(ss&&ss.name&&ss.token){CLD.name=ss.name;CLD.token=ss.token}}catch(e){}
 /* ---- online accounts: Firebase (Auth + Firestore) ---- */
-const FBCONF={apiKey:"AIzaSyA-jRxsx1BDq2U31nXUcEfWa_8uhN9MgW4",authDomain:"mifletzot-hacheshbon.firebaseapp.com",projectId:"mifletzot-hacheshbon",storageBucket:"mifletzot-hacheshbon.firebasestorage.app",messagingSenderId:"148645383356",appId:"1:148645383356:web:3b9e9407556835f74cd4b9"};
+
 let FB=null;
 function fbInit(){if(FB)return FB;if(!FBCONF||!window.firebase)return null;try{const app=firebase.apps.length?firebase.app():firebase.initializeApp(FBCONF);FB={auth:app.auth(),db:app.firestore()};FB.ready=new Promise(r=>{const u=FB.auth.onAuthStateChanged(x=>{u();r(x)})})}catch(e){FB=null}return FB}
 const nameKey=n=>n.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
